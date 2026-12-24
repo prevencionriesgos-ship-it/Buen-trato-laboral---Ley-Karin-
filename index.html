@@ -50,7 +50,11 @@
   .count-pill { background:var(--azul); color:#fff; border-radius:20px; padding:2px 9px; font-size:.8rem; margin-left:6px; }
   @media print {
     body { background:#fff; } .tabs, .submit-row, .disclaimer, .sig-actions, #tabForm .btn-primary, .no-print { display:none !important; }
-    .tab-panel { display:block !important; } #tabAdmin { display:none !important; }
+    .tab-panel { display:none !important; } .tab-panel.active { display:block !important; }
+    #tabAdmin div { overflow:visible !important; }
+    #tabAdmin table { width:100% !important; min-width:0 !important; font-size:9px; }
+    #tabAdmin th, #tabAdmin td { padding:3px !important; word-break:break-word; }
+    #tabAdmin td img { max-width:80px; } tr { break-inside:avoid; }
     header, .card { border:0; box-shadow:none; }
   }
 </style>
