@@ -81,12 +81,12 @@
   <!-- ===================== FORMULARIO (asistentes) ===================== -->
   <div id="tabForm" class="tab-panel active">
     <div class="card">
-      <h2>Datos de quien recibe la difusión</h2>
+      <h2 class="no-print">Datos de quien recibe la difusión</h2>
       <form id="form" autocomplete="off">
         <div class="grid">
-          <div class="field"><label for="nombre">Nombre completo</label><input type="text" id="nombre" required></div>
-          <div class="field"><label for="rut">RUT</label><input type="text" id="rut" placeholder="12.345.678-9" required></div>
-          <div class="field">
+          <div class="field no-print"><label for="nombre">Nombre completo</label><input type="text" id="nombre" required></div>
+          <div class="field no-print"><label for="rut">RUT</label><input type="text" id="rut" placeholder="12.345.678-9" required></div>
+          <div class="field no-print">
             <label for="empresa">Empresa</label>
             <select id="empresa" required>
               <option value="">Seleccione…</option>
@@ -94,7 +94,7 @@
               <option value="Ingeniería en Telecomunicaciones Dynacom SpA — RUT 76.187.834-4">Ingeniería en Telecomunicaciones Dynacom SpA — RUT 76.187.834-4</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field no-print">
             <label for="cargo">Cargo</label>
             <select id="cargo" required>
               <option value="" disabled selected>Seleccione…</option>
