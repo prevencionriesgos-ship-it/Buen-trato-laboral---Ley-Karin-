@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Difusión — Buen trato laboral y Ley Karin</title>
+<style>
+  :root { --azul:#1f3b5c; --dorado:#e0a23e; --gris:#f3f5f8; --borde:#c9d2dd; --texto:#1d2530; --ok:#1e7b4a; --error:#b03a2e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:#eef1f5; color:var(--texto); }
+  .wrap { max-width:860px; margin:0 auto; padding:18px 14px 60px; }
+  header { background:var(--azul); color:#fff; border-radius:12px; padding:22px 22px 18px; }
+  header h1 { margin:6px 0 6px; font-size:1.45rem; }
+  header p { margin:0 0 6px; font-size:.95rem; opacity:.95; }
+  .badge { display:inline-block; background:var(--dorado); color:#1d2530; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; }
+  .meta { font-size:12px; color:#9fb0c7; margin-top:8px; }
+  .tabs { display:flex; gap:8px; margin:16px 0; }
+  .tab-btn { background:#fff; border:1px solid var(--borde); padding:9px 16px; border-radius:8px; cursor:pointer; font-size:.95rem; }
+  .tab-btn.active { background:var(--azul); color:#fff; border-color:var(--azul); }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+  .card { background:#fff; border:1px solid var(--borde); border-radius:12px; padding:18px; margin-bottom:14px; }
+  .card h2 { margin:0 0 12px; font-size:1.1rem; color:var(--azul); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:620px){ .grid { grid-template-columns:1fr; } }
+  .field label { display:block; font-size:.85rem; font-weight:600; margin-bottom:4px; }
+  input[type=text], input[type=email], input[type=password], input[type=date], input[type=time], select {
+    width:100%; padding:9px 10px; border:1px solid var(--borde); border-radius:8px; font-size:1rem; background:#fff; }
+  .doc-option { border:1px solid var(--borde); border-left:4px solid var(--ok); border-radius:8px; padding:10px 12px; margin:8px 0; background:#fbfdfb; }
+  .doc-option .t { font-weight:700; margin-bottom:4px; }
+  .doc-option .d { font-size:.9rem; line-height:1.5; }
+  canvas#sig { width:100%; height:170px; border:1px dashed #8a97a8; border-radius:8px; background:#fff; touch-action:none; display:block; }
+  .sig-actions { display:flex; gap:10px; align-items:center; margin-top:6px; flex-wrap:wrap; }
+  .sig-hint { font-size:.8rem; color:#5b6573; }
+  button { font:inherit; }
+  .btn-primary { background:var(--azul); color:#fff; border:0; padding:11px 20px; border-radius:8px; cursor:pointer; font-size:1rem; }
+  .btn-sec { background:#fff; color:var(--azul); border:1px solid var(--azul); padding:8px 14px; border-radius:8px; cursor:pointer; }
+  .submit-row { display:flex; align-items:center; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  .status { font-weight:600; }
+  .status.ok { color:var(--ok); } .status.err { color:var(--error); }
+  .disclaimer { font-size:.8rem; color:#5b6573; margin-top:12px; }
+  .alerta { background:#fff7e6; border-left:4px solid var(--dorado); padding:10px 12px; border-radius:8px; font-size:.9rem; margin:10px 0; }
+  .login-wrap { max-width:360px; margin:20px auto; background:#fff; border:1px solid var(--borde); border-radius:12px; padding:20px; }
+  .login-wrap input { margin-bottom:10px; }
+  .login-err { color:var(--error); font-size:.9rem; min-height:18px; }
+  table { width:100%; border-collapse:collapse; font-size:.88rem; }
+  th, td { border-bottom:1px solid var(--borde); padding:8px; text-align:left; vertical-align:top; }
+  th { background:var(--gris); }
+  .logout-btn { background:#fff; border:1px solid var(--borde); padding:7px 12px; border-radius:8px; cursor:pointer; }
+  .count-pill { background:var(--azul); color:#fff; border-radius:20px; padding:2px 9px; font-size:.8rem; margin-left:6px; }
+  @media print {
+    body { background:#fff; } .tabs, .submit-row, .disclaimer, .sig-actions, #tabForm .btn-primary, .no-print { display:none !important; }
+    .tab-panel { display:block !important; } #tabAdmin { display:none !important; }
+    header, .card { border:0; box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">Difusión y capacitación</span>
+    <h1>Registro de Recepción y Difusión</h1>
+    <p style="color:var(--dorado);font-weight:600;font-size:13px;margin:0 0 4px;">Buen trato laboral y Ley Karin</p>
+    <p>Firma de conformidad de haber recibido la difusión del Protocolo de Prevención del Acoso Sexual, Laboral y Violencia en el Trabajo (SSO-LK-001), el procedimiento de denuncia y la capacitación de buen trato laboral.</p>
+    <p class="meta"><strong style="color:var(--dorado)">Duración de la difusión:</strong> 1 hora 30 minutos</p>
+  </header>
+
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" id="tabBtnForm">Formulario</button>
+    <button type="button" class="tab-btn" id="tabBtnAdmin">Administración</button>
+  </div>
+
+  <!-- ===================== FORMULARIO (asistentes) ===================== -->
+  <div id="tabForm" class="tab-panel active">
+    <div class="card">
+      <h2>Datos de quien recibe la difusión</h2>
+      <form id="form" autocomplete="off">
+        <div class="grid">
+          <div class="field"><label for="nombre">Nombre completo</label><input type="text" id="nombre" required></div>
+          <div class="field"><label for="rut">RUT</label><input type="text" id="rut" placeholder="12.345.678-9" required></div>
+          <div class="field">
+            <label for="empresa">Empresa</label>
+            <select id="empresa" required>
+              <option value="">Seleccione…</option>
+              <option value="Telecomunicaciones P&amp;T Systems SpA — RUT 76.783.329-6">Telecomunicaciones P&amp;T Systems SpA — RUT 76.783.329-6</option>
+              <option value="Ingeniería en Telecomunicaciones Dynacom SpA — RUT 76.187.834-4">Ingeniería en Telecomunicaciones Dynacom SpA — RUT 76.187.834-4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cargo">Cargo</label>
+            <select id="cargo" required>
+              <option value="" disabled selected>Seleccione…</option>
+              <option>Técnico</option><option>Ayudante</option><option>Supervisor</option>
+              <option>Jefatura de proyecto</option><option>Bodega</option><option>Administrativo</option>
+              <option>Recursos Humanos</option><option>Gerencia</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="field"><label for="fecha">Fecha de la difusión</label><input type="date" id="fecha" required></div>
+          <div class="field"><label for="hora">Hora de término</label><input type="time" id="hora" required></div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="difunde">Quien difunde (nombre, cargo y RUT en la empresa seleccionada)</label>
+          <input type="text" id="difunde" placeholder="Persona designada por la empresa" required>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label>Contenido de la difusión</label>
+
+          <div class="doc-option">
+            <div class="t">1. Buen trato laboral: qué exige la empresa</div>
+            <div class="d">
+              <strong>Dignidad y respeto en toda relación laboral:</strong> con jefaturas, compañeros, subordinados, clientes y contratistas. La presión por resultados no autoriza gritos, insultos, amenazas ni humillaciones.<br>
+              <strong>Igualdad y no discriminación:</strong> las oportunidades, la remuneración y los beneficios son iguales para todas las personas, sin distinción de género, orientación sexual, raza, religión u otras características personales.<br>
+              <strong>Tolerancia cero al acoso:</strong> ninguna forma de acoso sexual, laboral, verbal, psicológico o físico es aceptable, ni siquiera como "broma".<br>
+              <strong>Salud y seguridad:</strong> condiciones seguras, equipos de protección adecuados y espacios que minimicen riesgos para la salud y la integridad física.<br>
+              <strong>Conciliación y participación:</strong> se reconocen las responsabilidades familiares y personales, y se fomenta la participación de todas las personas en las decisiones de su área.<br>
+              <strong>Responsabilidad de quien tiene personal a cargo:</strong> cuidar el trato de su equipo, intervenir cuando se observe una conducta indebida y no tolerarla por tener mayor jerarquía.<br>
+              <em>Fuente: Ficha de Apoyo Preventivo "Buen Trato Laboral", Mutual de Seguridad.</em>
+            </div>
+          </div>
+
+          <div class="doc-option">
+            <div class="t">2. Ley Karin (Ley N° 21.643) y Protocolo SSO-LK-001 de la empresa</div>
+            <div class="d">
+              <strong>Tres figuras:</strong> acoso laboral (agresión u hostigamiento que causa menoscabo, maltrato o humillación, o que amenaza o perjudica la situación laboral); acoso sexual (requerimientos de carácter sexual no consentidos que afectan la dignidad y generan un ambiente hostil); violencia en el trabajo (actos de violencia física o psicológica contra un trabajador con ocasión del trabajo).<br>
+              <strong>Un solo episodio basta</strong> si tiene como resultado menoscabo, maltrato o humillación. No hay que esperar a que la conducta se repita para denunciarla.<br>
+              <strong>Obligaciones de la empresa:</strong> contar con protocolo, investigar, adoptar medidas de resguardo desde que se recibe la denuncia, mantener la reserva y sancionar.<br>
+              <strong>Derechos de quien denuncia:</strong> reserva de identidad, medidas de resguardo, prohibición de represalias y atención psicológica temprana a través del organismo administrador de la Ley N° 16.744.<br>
+              <strong>Derechos de quien es denunciado:</strong> conocer los hechos imputados, ser oído antes de la calificación, presentar antecedentes y testigos, y que la sanción la aplique su propio empleador.<br>
+              <strong>Quien declara como testigo</strong> está protegido contra represalias.<br>
+              <strong>Consecuencias:</strong> la sanción puede llegar hasta el término del contrato de trabajo, según la gravedad y lo que disponga el reglamento interno de cada empresa.
+            </div>
+          </div>
+
+          <div class="doc-option">
+            <div class="t">3. A quién denunciar</div>
+            <div class="d">
+              <strong>Primero, en la empresa en que trabaja:</strong> por el canal del protocolo de su empleador. Telecomunicaciones P&amp;T Systems SpA y Dynacom tienen sus canales propios, y cada una informa a su personal a quién derivar la denuncia.<br>
+              <strong>En cualquier momento, directamente ante la Dirección del Trabajo</strong>, sin necesidad de haber reclamado antes en la empresa. Esto aplica especialmente si la denuncia involucra a quien debería recibirla.<br>
+              <strong>Si la denuncia es verbal,</strong> quien la recibe debe levantar un acta que firma quien denuncia, y entregarle copia.<br>
+              <strong>Qué incluir:</strong> quién, qué, cuándo y dónde ocurrió, quiénes lo presenciaron y si existen mensajes, correos o registros. No se necesitan pruebas completas para denunciar.<br>
+              <strong>Lo que no se debe hacer:</strong> confrontar a la persona en el momento, comentar la denuncia con compañeros o publicarla en redes sociales.
+            </div>
+          </div>
+                  <div class="doc-option">
+            <div class="t">4. Canales oficiales de denuncia (por empresa)</div>
+            <div class="d">
+              Las denuncias se presentan a los canales oficiales de cada empresa, habilitados sólo para este fin. La empresa informa por escrito la dirección de correo de cada canal a su personal:<br>
+              <strong>Telecomunicaciones P&amp;T Systems SpA:</strong> recursos humanos y prevención de riesgos, o en su defecto el representante legal de la empresa.<br>
+              <strong>Ingeniería en Telecomunicaciones Dynacom SpA:</strong> recursos humanos y prevención de riesgos, o en su defecto el representante legal de la empresa.<br>
+              <strong>Si la denuncia involucra a quien debe recibirla</strong> (una persona de recursos humanos, de prevención o de la representación legal, o alguien de su entorno cercano), la denuncia debe presentarse ante la Dirección del Trabajo, sin pasar por esa persona.<br>
+              <strong>Todo correo de denuncia</strong> se trata con reserva. Quien recibe la denuncia debe confirmar por escrito su recepción y dejar constancia de la fecha y hora en que la recibió.
+            </div>
+          </div>
+
+          <div class="doc-option">
+            <div class="t">5. Qué pasa después de denunciar</div>
+            <div class="d">
+              <strong>Recepción:</strong> la empresa debe confirmar la recepción y la fecha. Desde ese momento, debe adoptar medidas de resguardo de forma inmediata para proteger a quien denuncia.<br>
+              <strong>Investigación:</strong> la investigación la conduce una persona designada e independiente de las partes. Quien es denunciado es oído antes de que se califiquen los hechos.<br>
+              <strong>Resultado:</strong> al concluir, se comunican las conclusiones y las medidas o sanciones a las partes. Si la denuncia corresponde a una persona de otra empresa, cada empleador debe adoptar sus propias medidas respecto de sus trabajadores.<br>
+              <strong>Seguimiento:</strong> la empresa debe vigilar que la conducta no se repita y que no haya represalias contra quien denunció o declaró.
+            </div>
+          </div>
+
+          <div class="doc-option">
+            <div class="t">6. Mitos frecuentes</div>
+            <div class="d">
+              <strong>"Si no tengo pruebas, no puedo denunciar."</strong> Falso. Basta describir los hechos con precisión y señalar a los testigos y los registros que existan.<br>
+              <strong>"Esto sólo cuenta si se repite."</strong> Falso. Un solo episodio puede ser acoso si causa menoscabo, maltrato o humillación.<br>
+              <strong>"Si denuncio, me despiden."</strong> Falso. La ley prohíbe las represalias. Un despido o cualquier cambio perjudicial después de una denuncia debe ser justificado y puede ser revisado por la Dirección del Trabajo.<br>
+              <strong>"Es un tema personal, no laboral."</strong> Falso. Si la conducta ocurre con ocasión del trabajo, o entre personas que trabajan juntas, corresponde a la Ley Karin.<br>
+              <strong>"Si lo digo, me meto en problemas."</strong> La denuncia está protegida por la reserva. El riesgo mayor es que la conducta siga sin que nadie la conozca.
+            </div>
+          </div>
+
+          <div class="doc-option">
+            <div class="t">7. Señales de alerta y cómo actuar como testigo</div>
+            <div class="d">
+              <strong>Señales:</strong> gritos, insultos o burlas recurrentes; aislamiento de una persona; comentarios sexuales o sobre la vida privada; amenazas, veladas o explícitas; cambios de turno o de tareas sin explicación después de un reclamo; reclamos que se responden con descalificaciones.<br>
+              <strong>Como testigo:</strong> no intervenga de forma violenta ni confronte a nadie en público. Anote la fecha, la hora, el lugar, lo que vio y quiénes estaban presentes, y repórtelo por escrito por los canales oficiales. Su declaración está protegida.<br>
+              <strong>Como persona que recibe un reclamo:</strong> no minimice la situación, no la comente con otras personas y derívela por el canal oficial el mismo día.
+            </div>
+          </div>
+                  <div class="doc-option">
+            <div class="t">8. Compromisos de cada persona</div>
+            <div class="d">
+              Al firmar, la persona declara que se compromete a:<br>
+              a) tratar a todas las personas con dignidad y respeto, sin excepción por jerarquía;<br>
+              b) no ejercer ni tolerar acoso sexual, laboral o violencia en el trabajo;<br>
+              c) denunciar por los canales oficiales cualquier conducta que conozca o presencie;<br>
+              d) guardar reserva sobre las denuncias y los antecedentes que conozca por razón de su trabajo;<br>
+              e) no tomar represalias contra quien denuncia, declara o participa en un procedimiento.
+            </div>
+          </div>
+
+          <div class="doc-option">
+            <div class="t">9. Glosario breve</div>
+            <div class="d">
+              <strong>Medidas de resguardo:</strong> acciones inmediatas para proteger a quien denuncia mientras dura el procedimiento.<br>
+              <strong>Represalia:</strong> cualquier acto que perjudique a una persona por haber denunciado, declarado o participado.<br>
+              <strong>Reserva:</strong> la obligación de no difundir la identidad de las partes ni los antecedentes de la denuncia.<br>
+              <strong>Empleador:</strong> la empresa que contrata a la persona y paga sus remuneraciones; es quien aplica las sanciones a sus trabajadores.<br>
+              <strong>Atención psicológica temprana:</strong> atención que se entrega a través del organismo administrador de la Ley N° 16.744.
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label>Declaración</label>
+          <label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;">
+            <input type="checkbox" id="decl1" required style="margin-top:3px;">
+            <span>Declaro haber recibido la difusión del Protocolo SSO-LK-001 y del procedimiento de denuncia.</span>
+          </label>
+          <label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;">
+            <input type="checkbox" id="decl2" required style="margin-top:3px;">
+            <span>Declaro haber asistido a la difusión completa sobre buen trato laboral y Ley Karin.</span>
+          </label>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label>Firma de quien recibe la difusión</label>
+          <canvas id="sig"></canvas>
+          <div class="sig-actions">
+            <button type="button" class="btn-sec" id="clearSig">Borrar firma</button>
+            <span class="sig-hint">Firme con el mouse o el dedo dentro del recuadro.</span>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-primary" id="submitBtn">Registrar recepción</button>
+          <span class="status" id="status"></span>
+        </div>
+        <p class="disclaimer">Este registro queda guardado como respaldo de la difusión de los procedimientos de la empresa. Sólo personas autorizadas de la empresa seleccionada pueden consultar los registros.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== ADMINISTRACIÓN ===================== -->
+  <div id="tabAdmin" class="tab-panel">
+    <div class="login-wrap no-print" id="loginWrap">
+      <h2 style="margin:0 0 12px;color:var(--azul);font-size:1.1rem;">Iniciar sesión</h2>
+      <input type="email" id="loginEmail" placeholder="Correo" autocomplete="username">
+      <input type="password" id="loginPass" placeholder="Contraseña" autocomplete="current-password">
+      <button type="button" class="btn-primary" id="loginBtn" style="width:100%;">Ingresar</button>
+      <div class="login-err" id="loginErr"></div>
+    </div>
+
+    <div id="adminArea" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;" class="no-print">
+        <button class="btn-sec" id="pdfBtn" type="button">Imprimir / guardar PDF</button>
+        <button class="logout-btn" id="logoutBtn" type="button">Cerrar sesión</button>
+      </div>
+      <div class="alerta no-print">Para entregar el registro a la empresa, descárguelo en PDF desde esta pantalla. Las firmas de los asistentes quedan como fueron dibujadas. La línea de firma de quien dicta la difusión se firma a mano en la copia impresa.</div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <h2 style="margin:0;">Registros <span class="count-pill" id="countPill">0</span></h2>
+          <select id="filtroEmpresa" class="no-print" style="width:auto;">
+            <option value="">Todas las empresas</option>
+            <option value="Telecomunicaciones P&amp;T Systems SpA — RUT 76.783.329-6">P&amp;T Systems</option>
+            <option value="Ingeniería en Telecomunicaciones Dynacom SpA — RUT 76.187.834-4">Dynacom</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;margin-top:10px;">
+          <table>
+            <thead><tr><th>Fecha</th><th>Nombre</th><th>RUT</th><th>Empresa</th><th>Cargo</th><th>Quien difunde</th><th>Firma</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div class="field" style="margin-top:18px;">
+          <label>Firma de quien dicta la difusión</label>
+          <div style="border-bottom:1px solid #1d2530;height:44px;"></div>
+          <div style="font-size:.85rem;margin-top:4px;">Nombre, cargo y RUT: ____________________________________________</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+  // ---- CONFIGURACIÓN: reemplazar con los datos del proyecto Firebase ----
+  const firebaseConfig = {
+    apiKey: "REEMPLAZAR", authDomain: "REEMPLAZAR.firebaseapp.com", projectId: "REEMPLAZAR",
+    storageBucket: "REEMPLAZAR.appspot.com", messagingSenderId: "REEMPLAZAR", appId: "REEMPLAZAR"
+  };
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  let db = null, auth = null;
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app); db = getFirestore(app);
+    await signInAnonymously(auth);
+  } catch (e) { document.getElementById("status").className = "status err"; document.getElementById("status").textContent = "Sin conexión con el registro."; }
+
+  // ---- Tabs ----
+  const show = (id) => {
+    document.getElementById("tabForm").classList.toggle("active", id === "form");
+    document.getElementById("tabAdmin").classList.toggle("active", id === "admin");
+    document.getElementById("tabBtnForm").classList.toggle("active", id === "form");
+    document.getElementById("tabBtnAdmin").classList.toggle("active", id === "admin");
+  };
+  document.getElementById("tabBtnForm").onclick = () => show("form");
+  document.getElementById("tabBtnAdmin").onclick = () => show("admin");
+
+  // ---- Firma (canvas) ----
+  const canvas = document.getElementById("sig"), ctx = canvas.getContext("2d");
+  const resize = () => { const r = canvas.getBoundingClientRect(); canvas.width = r.width * 2; canvas.height = r.height * 2; ctx.scale(2, 2); ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.strokeStyle = "#1d2530"; };
+  resize(); window.addEventListener("resize", resize);
+  let dibujando = false, tieneFirma = false;
+  const pos = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  canvas.addEventListener("pointerdown", (e) => { dibujando = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); });
+  canvas.addEventListener("pointermove", (e) => { if (!dibujando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); tieneFirma = true; e.preventDefault(); });
+  ["pointerup", "pointerleave"].forEach(ev => canvas.addEventListener(ev, () => dibujando = false));
+  const limpiarFirma = () => { ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,canvas.width,canvas.height); ctx.restore(); tieneFirma = false; };
+  document.getElementById("clearSig").onclick = limpiarFirma;
+
+  // ---- Registro ----
+  document.getElementById("form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const st = document.getElementById("status");
+    st.className = "status"; st.textContent = "";
+    if (!db) { st.className = "status err"; st.textContent = "Registro no disponible."; return; }
+    if (!tieneFirma) { st.className = "status err"; st.textContent = "Falta la firma."; return; }
+    const datos = {
+      nombre: document.getElementById("nombre").value.trim(),
+      rut: document.getElementById("rut").value.trim(),
+      empresa: document.getElementById("empresa").value,
+      cargo: document.getElementById("cargo").value,
+      fecha: document.getElementById("fecha").value,
+      horaTermino: document.getElementById("hora").value,
+      difundePor: document.getElementById("difunde").value.trim(),
+      declaraDifusion: document.getElementById("decl1").checked,
+      declaraAsistencia: document.getElementById("decl2").checked,
+      contenido: "Buen trato laboral; Ley Karin (Ley 21.643); Protocolo SSO-LK-001; canales oficiales de denuncia; qué pasa después; mitos; señales de alerta; compromisos; glosario; duración 1 h 30 min",
+      firma: canvas.toDataURL("image/png"),
+      creadoEn: serverTimestamp()
+    };
+    try {
+      await addDoc(collection(db, "difusiones"), datos);
+      st.className = "status ok"; st.textContent = "Recepción registrada. Gracias.";
+      ev.target.reset(); limpiarFirma();
+    } catch (e) { st.className = "status err"; st.textContent = "Error al registrar. Intenta nuevamente."; }
+  });
+
+  // ---- Administración ----
+  const loginWrap = document.getElementById("loginWrap"), adminArea = document.getElementById("adminArea");
+  let todos = [];
+  const cargar = async () => {
+    const snap = await getDocs(query(collection(db, "difusiones"), orderBy("creadoEn", "desc")));
+    todos = snap.docs.map(d => d.data());
+    pintar();
+  };
+  const pintar = () => {
+    const f = document.getElementById("filtroEmpresa").value;
+    const filas = todos.filter(r => !f || r.empresa === f);
+    document.getElementById("countPill").textContent = filas.length;
+    document.getElementById("tbody").innerHTML = filas.map(r =>
+      `<tr><td>${r.fecha || ""}</td><td>${r.nombre || ""}</td><td>${r.rut || ""}</td><td>${(r.empresa || "").split("—")[0]}</td><td>${r.cargo || ""}</td><td>${r.difundePor || ""}</td><td><img src="${r.firma || ""}" style="height:40px;background:#fff"></td></tr>`
+    ).join("");
+  };
+  document.getElementById("filtroEmpresa").onchange = pintar;
+  document.getElementById("loginBtn").onclick = async () => {
+    const err = document.getElementById("loginErr"); err.textContent = "";
+    try {
+      await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), document.getElementById("loginPass").value);
+    } catch (e) { err.textContent = "Correo o contraseña incorrectos."; }
+  };
+  document.getElementById("logoutBtn").onclick = () => signOut(auth);
+  onAuthStateChanged(auth, async (u) => {
+    const admin = u && !u.isAnonymous;
+    loginWrap.style.display = admin ? "none" : "block";
+    adminArea.style.display = admin ? "block" : "none";
+    if (admin) { try { await cargar(); } catch (e) { document.getElementById("loginErr").textContent = "Esta cuenta no tiene permiso de lectura."; } }
+  });
+  document.getElementById("pdfBtn").onclick = () => window.print();
+</script>
+</body>
+</html>
